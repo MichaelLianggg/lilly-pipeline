@@ -1,0 +1,41 @@
+# Top-level ignores for the flat pipeline repo.
+# Each sub-project also keeps its own .gitignore.
+
+# Python / tooling caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv*/
+venv/
+
+# Checkpoints, training runs, datasets and recordings (keep these out of git)
+**/ckpt_*/
+**/checkpoints/
+**/wandb/
+**/.runs/
+**/runs/
+**/sonic_recordings/
+**/outputs/
+Psi0/data/
+*.safetensors
+*.tar
+*.tar.gz
+*.tar.xz
+*.zip
+
+# Secrets and local settings
+.env
+.env.local
+.egoverse_env
+*.pem
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
