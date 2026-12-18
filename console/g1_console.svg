@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <clipPath id="tile"><rect x="4" y="4" width="120" height="120" rx="24"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect x="0" y="0" width="128" height="128" fill="#1f2937"/>
+    <rect x="0" y="98" width="128" height="30" fill="#1e8e3e"/>
+  </g>
+  <text x="64" y="76" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif"
+        font-size="54" font-weight="bold" fill="#ffffff">G1</text>
+</svg>

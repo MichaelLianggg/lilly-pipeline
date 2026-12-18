@@ -5,61 +5,53 @@
 Teleoperate a Unitree G1 with a PICO VR headset to record demonstrations, fine-tune the Ψ₀ (Psi-0) model on them, then deploy the model back on the G1 to perform the task on its own.
 
 ```
-1. Teleop & record           2. Train                        3. Deploy
-PICO + teleop_console   →    convert data + fine-tune Ψ₀  →  deploy_console
-(recorded on Thor)           (on a GPU server)               (Ψ₀ controls the G1 from Thor)
+1. Teleop & record              2. Train                        3. Deploy
+G1 console, Teleop mode    →    convert data + fine-tune Ψ₀  →  G1 console, Deploy mode
+(on the control PC)             (on a GPU server)               (Ψ₀ controls the G1 from the control PC)
 ```
 
 ## Hardware
 
 | Device | Role |
 |---|---|
-| Unitree G1 + Dex1 grippers | The robot |
-| Jetson Thor | Runs the SONIC whole-body controller, the camera, and Ψ₀ inference |
+| Unitree G1 + Dex1 grippers | The robot. Its PC2 runs the Dex1 gripper service and the head camera (RealSense) server |
+| Control PC (RTX 5090): Linux GPU PC, wired to the G1 | Runs the G1 console, the SONIC whole-body controller, PICO teleoperation, recording and Ψ₀ inference |
 | PICO headset (with XRoboToolkit) | Teleoperation |
-| Your PC (Windows / Linux / macOS) | Runs the two GUI consoles, which control Thor over SSH |
 | GPU server (80 GB GPUs) | Training |
+
+A Jetson Thor is no longer needed. The consoles for the earlier Thor setup are kept: see
+[`docs/thor_consoles.md`](docs/thor_consoles.md).
 
 ## Repository layout
 
 | Folder | Contents |
 |---|---|
-| `GR00T-WholeBodyControl/` | SONIC controller, teleoperation, data recording, **teleop console** `teleop_console/` |
-| `Psi0/` | Ψ₀ model, data conversion, training, **deploy console** `deploy_console/` |
+| `console/` | **G1 console**: teleop, recording and Ψ₀ deployment from the control PC |
+| `GR00T-WholeBodyControl/` | SONIC controller, teleoperation, data recording |
+| `Psi0/` | Ψ₀ model, data conversion, training, Ψ₀ policy server |
 | `Psi0/third_party/GR00T-WholeBodyControl/` | Policy client used at deployment, `psi_rtc_sonic_client.py` |
+| `INSTALL.md` | Installation on the control PC, PC2, the GPU server and the PICO headset |
+| `docs/thor_consoles.md` | The older consoles for a Jetson Thor setup |
 
 ## Step 0: Install (once)
 
-Clone this repository on Thor and on the GPU server.
+Follow [`INSTALL.md`](INSTALL.md). It sets up the control PC (CUDA, TensorRT, the SONIC controller and
+Python environments, the PICO PC Service, the Ψ₀ environment), the robot's PC2 (Dex1 gripper service and
+RealSense camera server), the GPU server (Ψ₀ environment) and the PICO headset. Then start the console on the
+control PC and click **Check setup**:
 
-**Thor:**
 ```bash
-cd GR00T-WholeBodyControl
-python download_from_hf.py            # download the SONIC controller models
-# then follow GR00T-WholeBodyControl/README.md and docs/ to set up the Docker image, PICO service and camera environment
+console/start.sh
 ```
-
-**GPU server** (see the Installation section of `Psi0/README.md` for details):
-```bash
-cd Psi0
-uv venv .venv-psi --python 3.11 && source .venv-psi/bin/activate
-GIT_LFS_SKIP_SMUDGE=1 uv sync --group serve --group viz --group psi --index-strategy unsafe-best-match --active
-uv pip install flash_attn==2.7.4.post1 --no-build-isolation
-cp .env.sample .env                   # fill in your own HF_TOKEN, WANDB_API_KEY, PSI_HOME
-```
-
-**Your PC:** you only need [uv](https://docs.astral.sh/uv/). On Windows you can instead double-click `run_console.bat`.
 
 ## Step 1: Teleoperate and record data
 
-Open the teleop console on your PC:
-```bash
-uv run GR00T-WholeBodyControl/teleop_console/teleop_console.py
-```
-In the window, go through the steps in order: **connect to Thor → configure the robot network → start PICO → start the controller → start the grippers and camera → record**.
-Recordings are saved on Thor under `~/sonic_recordings/<dataset name>/`.
+On the control PC, start the console with `console/start.sh` and choose **Teleop & record** at the top.
+Go through the steps in order: **robot network → Dex1 grippers → camera → PICO service → PICO stream →
+controller → recording**.
+Recordings are saved on the control PC under `~/sonic_recordings/<session>/`, at 30 Hz.
 
-Details: [`GR00T-WholeBodyControl/teleop_console/README.md`](GR00T-WholeBodyControl/teleop_console/README.md)
+Details: [`console/README.md`](console/README.md)
 
 ## Step 2: Train
 
@@ -73,12 +65,16 @@ set -a && source .env && set +a       # HF_TOKEN, WANDB_API_KEY, ...
 
 ### 2.1 Copy the recordings to the server
 
-Each recording session on Thor is one folder in `~/sonic_recordings/` (for example
-`2026-10-22-17-34-32/`, holding `data/`, `meta/` and `videos/`). Copy it to the server, for example:
+Each recording session is one folder in `~/sonic_recordings/` on the control PC (for example
+`2026-10-22-17-34-32/`, holding `data/`, `meta/` and `videos/`). Copy it to the server, for example
+from the server:
 
 ```bash
-rsync -a <user>@<thor-ip>:~/sonic_recordings/<recording folder> recordings/
+rsync -a <user>@<control-pc-ip>:~/sonic_recordings/<recording folder> recordings/
 ```
+
+The console's **Recordings** tab lists the sessions and copies the conversion commands below for the
+selected one.
 
 ### 2.2 Convert the data
 
@@ -146,48 +142,28 @@ of the command: it prints the full argument list and exits.
 The run is written to `.runs/sonic/<run name>.real.flow1000.cosine.lr1.0e-04.b64.gpus1.<timestamp>/`,
 with a checkpoint every 5,000 steps (the last five are kept). Step 3 needs this folder.
 
-### Why this recipe
-
-This recipe trains with **RTC** (real-time chunking, `--model.rtc --model.max-delay=8`). Thor needs it.
-
-The policy plans the next second of motion while the robot is still moving. When the plan arrives,
-it must continue smoothly from the actions the robot executed while the plan was being computed.
-
-- **Trained with RTC:** the model learned to continue from those actions. On Thor, one plan takes
-  about 0.12 s (measured offline), well under the 0.5 s budget.
-- **Trained without RTC:** the deploy server forces the continuation at run time. This makes each plan
-  about 3× slower (0.3 to 0.5 s offline, over 2 s on the robot). On Thor the robot stalls, and the
-  policy server crashes once a plan takes longer than one second.
-
-The other recipes in `scripts/train/psi0/`, including `finetune-real-sonic-psi0-2.8B-sonic1.1-robust.sh`,
-turn RTC off (`--model.no-rtc`). They also expect different data columns. Do not use them for a model
-you will deploy on Thor.
-
-More about the training options: [`Psi0/examples/psi0_for_sonic.md`](Psi0/examples/psi0_for_sonic.md)
-
 ## Step 3: Deploy
 
-1. Copy the training run directory to Thor, keeping this layout:
+1. Copy the training run directory to the control PC, keeping this layout:
    ```
    <run directory>/
    ├── argv.txt
    ├── run_config.json
    └── checkpoints/ckpt_40000/model.safetensors
    ```
-2. Open the deploy console on your PC:
-   ```bash
-   uv run Psi0/deploy_console/deploy_console.py
-   ```
-3. Enter the run directory under **Settings**, then go through the steps in order: **connect → configure the robot network → start the grippers → start the camera → start the Ψ₀ server → start the controller → enter the task instruction → Stand up → Start policy**.
+2. On the control PC, start the console with `console/start.sh` and choose **Deploy Psi-0** at the top.
+3. Enter the run directory under **Settings > Psi-0 policy server**, then go through the steps in order:
+   **robot network → Dex1 grippers → camera → Ψ₀ policy server → controller → Stand up → enter the task
+   instruction → Start policy**.
 
-Details: [`Psi0/deploy_console/README.md`](Psi0/deploy_console/README.md). For the manual flow without the GUI, see [`Psi0/real/SONIC/DEPLOYMENT.md`](Psi0/real/SONIC/DEPLOYMENT.md).
+Details: [`console/README.md`](console/README.md).
 
 ## Notes
 
-- **Safety:** the robot must hang on the gantry before you start the controller. For an emergency stop, use A+B+X+Y on the PICO or the hardware e-stop. The console's E-stop is only a backup.
-- **Paths:** the consoles default to paths on the original author's machine (for example `/home/tracelab/Lly/...`, `~/Psi0`). On first use, change them to your own paths under **Settings**.
+- **Safety:** the robot must hang on the gantry before you start the controller. For an emergency stop, use A+B+X+Y on the PICO or the hardware e-stop. The console's E-stop (F12) is only a backup.
+- **Paths:** the G1 console uses the folders inside this repository by default; change them under **Settings > Paths** only if your environments live elsewhere.
 - **Deploy with the recording setup:** the controller model, gripper type, camera model and camera mount must be the same at deployment as when the data was recorded.
-- **Not included in this repository:** checkpoints, datasets, recordings and virtual environments. Some Git LFS assets that were never downloaded (robot meshes, the x86_64 unitree_sdk2 libraries, etc.) are also missing; they are listed in [`MISSING_LFS_FILES.txt`](MISSING_LFS_FILES.txt) and can be fetched from upstream [NVlabs/GR00T-WholeBodyControl](https://github.com/NVlabs/GR00T-WholeBodyControl) if needed.
+- **Not included in this repository:** checkpoints, datasets, recordings and virtual environments. Some Git LFS assets the pipeline does not use are also missing: robot meshes (only for visualization and MuJoCo simulation), the Manus glove SDK, H-RDT language embeddings and documentation media. If you need them, clone upstream [NVlabs/GR00T-WholeBodyControl](https://github.com/NVlabs/GR00T-WholeBodyControl) or [Psi0](https://github.com/physical-superintelligence-lab/Psi0) and run `git lfs pull`.
 
 ## Credits and licenses
 

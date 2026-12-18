@@ -1,5 +1,8 @@
 # Psi-0 Deploy Console
 
+> **Older copy, kept for reference.** For Thor use [`Psi0/deploy_console/`](../../Psi0/deploy_console/README.md);
+> without Thor, use the [G1 Console](../../console/README.md). See [Thor consoles](../../docs/thor_consoles.md).
+
 A desktop app for your PC that deploys a fine-tuned Psi-0 checkpoint on the G1 through Thor over SSH:
 robot interface, Dex1 gripper service, camera, Psi-0 policy server, SONIC controller and the policy
 client, plus an e-stop, a hold button, logs and a camera preview. It is the deployment counterpart of

@@ -1,5 +1,8 @@
 # SONIC Teleop Console
 
+> **For robots with a Jetson Thor.** Without Thor (a Linux GPU PC wired to the robot), use the
+> [G1 Console](../../console/README.md) instead. See [Thor consoles](../../docs/thor_consoles.md).
+
 A desktop app for your PC that runs the whole G1 teleoperation and recording workflow on Thor
 over SSH: robot interface, PICO service, PICO stream, controller, Dex1 gripper check, camera, and
 recording, plus an e-stop, logs, camera preview, and a list of recorded sessions.

@@ -81,7 +81,7 @@ DEFAULTS = {
         "task_prompt": "demo",
         "output_dir": "~/sonic_recordings",
         "dataset_name": "",
-        "frequency": 50,
+        "frequency": 30,  # must match FPS in Psi0/scripts/data/raw_sonic_to_psi_lerobot.py
         "wrist_cameras": False,
         "tts": True,
     },

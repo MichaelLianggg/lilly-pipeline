@@ -274,6 +274,18 @@ class Sonic2LeRobotConverter:
         self.chunks_size = chunks_size
         self.end_effector = end_effector
         print(f"Using end_effector={self.end_effector}")
+
+        # Timestamps are written as i / FPS and videos are copied as-is, so the source must
+        # already be recorded at FPS (teleop console: Settings > Recorder > Sample rate).
+        src_info = data_root / "meta" / "info.json"
+        if src_info.is_file():
+            with open(src_info) as f:
+                src_fps = json.load(f).get("fps")
+            if src_fps is not None and int(round(float(src_fps))) != FPS:
+                raise ValueError(
+                    f"{src_info}: recorded at {src_fps} fps, but this converter needs {FPS} fps. "
+                    f"Record again with the teleop console sample rate set to {FPS} Hz."
+                )
         data_dir = work_dir / "data"
         data_dir.mkdir(parents=True, exist_ok=True)
 
@@ -409,10 +421,11 @@ def main():
     parser.add_argument(
         "--end-effector",
         choices=["dex3", "dex1_virtual14"],
-        default="dex3",
+        default="dex1_virtual14",
         help=(
-            "Source end-effector. dex1_virtual14 preserves the dense virtual Dex3 "
-            "hand representation produced by the Psi0 SONIC Dex1 wrapper."
+            "Source end-effector (default: dex1_virtual14, for Dex1 grippers). dex1_virtual14 "
+            "takes the hand action from teleop.left/right_hand_joints, the dense virtual hand14 "
+            "targets of the Psi0 SONIC Dex1 wrapper. dex3 takes it from action.wbc."
         ),
     )
     args = parser.parse_args()

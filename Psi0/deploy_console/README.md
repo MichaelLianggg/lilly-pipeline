@@ -1,5 +1,8 @@
 # Psi-0 Deploy Console
 
+> **For robots with a Jetson Thor.** Without Thor (a Linux GPU PC wired to the robot), use the
+> [G1 Console](../../console/README.md) instead. See [Thor consoles](../../docs/thor_consoles.md).
+
 A desktop app for your PC that deploys a fine-tuned Psi-0 checkpoint on the G1 through Thor over SSH:
 robot interface, Dex1 gripper service, camera, Psi-0 policy server, SONIC controller and the policy
 client, plus an e-stop, a hold button, logs and a camera preview. It is the deployment counterpart of
