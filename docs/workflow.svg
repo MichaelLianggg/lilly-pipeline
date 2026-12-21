@@ -1,58 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="979" viewBox="0 0 760 979">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="780" viewBox="0 0 760 780">
 <title>Pipeline workflow</title>
 <desc>Record demonstrations on the control PC, copy the recordings to the training workstation, convert them, fine-tune Psi-0, copy the trained model to the control PC, and deploy it on the G1. Each step shows the data it produces.</desc>
-<rect width="760" height="979" fill="#ffffff"/>
+<rect width="760" height="780" fill="#ffffff"/>
 <rect x="80" y="24" width="600" height="60" rx="10" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1.5"/>
 <text x="380" y="49" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="17" font-weight="bold" fill="#202124" text-anchor="middle">Step 1 · Record demonstrations</text>
 <text x="380" y="70" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#5f6368" text-anchor="middle">control PC · G1 console, Teleop &amp; record</text>
 <line x1="380" y1="88" x2="380" y2="106" stroke="#5f6368" stroke-width="2"/>
 <polygon points="374,105 386,105 380,114" fill="#5f6368"/>
-<rect x="96" y="118" width="92" height="26" rx="4" fill="#f1f3f4" stroke="#9aa0a6" stroke-width="1.2"/>
-<text x="142" y="131" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10" font-weight="bold" fill="#5f6368" text-anchor="middle" letter-spacing="1">OUTPUT</text>
-<rect x="80" y="136" width="600" height="119" rx="8" fill="#ffffff" stroke="#9aa0a6" stroke-width="1.2"/>
-<text x="100" y="162" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#202124" text-anchor="start">Raw recordings</text>
-<text x="100" y="184" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, DejaVu Sans Mono, monospace" font-size="13.5" font-weight="normal" fill="#1a73e8" text-anchor="start">~/sonic_recordings/&lt;session&gt;/</text>
-<text x="100" y="206" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#202124" text-anchor="start">LeRobot dataset, 30 Hz, with the task prompt. Per frame:</text>
-<text x="100" y="225" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#202124" text-anchor="start">head-camera image, joint states (43), SONIC motion tokens (64),</text>
-<text x="100" y="244" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#202124" text-anchor="start">gripper targets (2 × 7)</text>
-<line x1="380" y1="259" x2="380" y2="291" stroke="#5f6368" stroke-width="2"/>
-<polygon points="374,290 386,290 380,299" fill="#5f6368"/>
-<text x="394" y="284.0" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#5f6368" text-anchor="start" font-style="italic">copy to the training workstation (Step 2.1)</text>
-<rect x="80" y="303" width="600" height="60" rx="10" fill="#e6f4ea" stroke="#1e8e3e" stroke-width="1.5"/>
-<text x="380" y="328" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="17" font-weight="bold" fill="#202124" text-anchor="middle">Step 2.2 · Convert the data</text>
-<text x="380" y="349" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#5f6368" text-anchor="middle">training workstation</text>
-<line x1="380" y1="367" x2="380" y2="385" stroke="#5f6368" stroke-width="2"/>
-<polygon points="374,384 386,384 380,393" fill="#5f6368"/>
-<rect x="96" y="397" width="92" height="26" rx="4" fill="#f1f3f4" stroke="#9aa0a6" stroke-width="1.2"/>
-<text x="142" y="410" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10" font-weight="bold" fill="#5f6368" text-anchor="middle" letter-spacing="1">OUTPUT</text>
-<rect x="80" y="415" width="600" height="100" rx="8" fill="#ffffff" stroke="#9aa0a6" stroke-width="1.2"/>
-<text x="100" y="441" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#202124" text-anchor="start">Psi-0 training dataset</text>
-<text x="100" y="463" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, DejaVu Sans Mono, monospace" font-size="13.5" font-weight="normal" fill="#1a73e8" text-anchor="start">Psi0/data/sonic/lerobot/&lt;task&gt;/</text>
-<text x="100" y="485" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#202124" text-anchor="start">Per frame: head image, state (43), action (78 = 64 tokens + 2 × 7)</text>
-<text x="100" y="504" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#202124" text-anchor="start">meta/stats.json: statistics used to normalize state and action</text>
-<line x1="380" y1="519" x2="380" y2="537" stroke="#5f6368" stroke-width="2"/>
-<polygon points="374,536 386,536 380,545" fill="#5f6368"/>
-<rect x="80" y="549" width="600" height="60" rx="10" fill="#e6f4ea" stroke="#1e8e3e" stroke-width="1.5"/>
-<text x="380" y="574" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="17" font-weight="bold" fill="#202124" text-anchor="middle">Step 2.4 · Fine-tune Psi-0</text>
-<text x="380" y="595" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#5f6368" text-anchor="middle">training workstation · starts from the checkpoints of Step 2.3</text>
-<line x1="380" y1="613" x2="380" y2="631" stroke="#5f6368" stroke-width="2"/>
-<polygon points="374,630 386,630 380,639" fill="#5f6368"/>
-<rect x="96" y="643" width="92" height="26" rx="4" fill="#f1f3f4" stroke="#9aa0a6" stroke-width="1.2"/>
-<text x="142" y="656" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10" font-weight="bold" fill="#5f6368" text-anchor="middle" letter-spacing="1">OUTPUT</text>
-<rect x="80" y="661" width="600" height="100" rx="8" fill="#ffffff" stroke="#9aa0a6" stroke-width="1.2"/>
-<text x="100" y="687" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#202124" text-anchor="start">Trained model</text>
-<text x="100" y="709" font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, DejaVu Sans Mono, monospace" font-size="13.5" font-weight="normal" fill="#1a73e8" text-anchor="start">Psi0/.runs/sonic/&lt;run&gt;/</text>
-<text x="100" y="731" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#202124" text-anchor="start">checkpoints/ckpt_&lt;step&gt;/model.safetensors, every 5,000 steps</text>
-<text x="100" y="750" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#202124" text-anchor="start">argv.txt, run_config.json: the training settings</text>
-<line x1="380" y1="765" x2="380" y2="797" stroke="#5f6368" stroke-width="2"/>
-<polygon points="374,796 386,796 380,805" fill="#5f6368"/>
-<text x="394" y="790.0" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#5f6368" text-anchor="start" font-style="italic">copy to the control PC</text>
-<rect x="80" y="809" width="600" height="60" rx="10" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1.5"/>
-<text x="380" y="834" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="17" font-weight="bold" fill="#202124" text-anchor="middle">Step 3 · Deploy</text>
-<text x="380" y="855" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#5f6368" text-anchor="middle">control PC · G1 console, Deploy Psi-0</text>
-<line x1="380" y1="873" x2="380" y2="891" stroke="#5f6368" stroke-width="2"/>
-<polygon points="374,890 386,890 380,899" fill="#5f6368"/>
-<rect x="170" y="903" width="420" height="52" rx="26" fill="#202124"/>
-<text x="380" y="926" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="15.5" font-weight="bold" fill="#ffffff" text-anchor="middle">The G1 performs the task on its own</text>
-<text x="380" y="944" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5" font-weight="normal" fill="#bdc1c6" text-anchor="middle">no new data</text>
+<rect x="166" y="118" width="84" height="26" rx="4" fill="#f1f3f4" stroke="#9aa0a6" stroke-width="1.2"/>
+<text x="208" y="131" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10" font-weight="bold" fill="#5f6368" text-anchor="middle" letter-spacing="1">OUTPUT</text>
+<rect x="150" y="136" width="460" height="42" rx="8" fill="#ffffff" stroke="#9aa0a6" stroke-width="1.2"/>
+<text x="380" y="163" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="15" text-anchor="middle"><tspan font-weight="bold" fill="#202124">Raw recordings</tspan><tspan fill="#5f6368"> — camera video and robot motion</tspan></text>
+<line x1="380" y1="182" x2="380" y2="214" stroke="#5f6368" stroke-width="2"/>
+<polygon points="374,213 386,213 380,222" fill="#5f6368"/>
+<text x="394" y="207.0" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#5f6368" text-anchor="start" font-style="italic">copy to the training workstation (Step 2.1)</text>
+<rect x="80" y="226" width="600" height="60" rx="10" fill="#e6f4ea" stroke="#1e8e3e" stroke-width="1.5"/>
+<text x="380" y="251" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="17" font-weight="bold" fill="#202124" text-anchor="middle">Step 2.2 · Convert the data</text>
+<text x="380" y="272" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#5f6368" text-anchor="middle">training workstation</text>
+<line x1="380" y1="290" x2="380" y2="308" stroke="#5f6368" stroke-width="2"/>
+<polygon points="374,307 386,307 380,316" fill="#5f6368"/>
+<rect x="166" y="320" width="84" height="26" rx="4" fill="#f1f3f4" stroke="#9aa0a6" stroke-width="1.2"/>
+<text x="208" y="333" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10" font-weight="bold" fill="#5f6368" text-anchor="middle" letter-spacing="1">OUTPUT</text>
+<rect x="150" y="338" width="460" height="42" rx="8" fill="#ffffff" stroke="#9aa0a6" stroke-width="1.2"/>
+<text x="380" y="365" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="15" text-anchor="middle"><tspan font-weight="bold" fill="#202124">Training dataset</tspan><tspan fill="#5f6368"> — the recordings, converted for Psi-0</tspan></text>
+<line x1="380" y1="384" x2="380" y2="402" stroke="#5f6368" stroke-width="2"/>
+<polygon points="374,401 386,401 380,410" fill="#5f6368"/>
+<rect x="80" y="414" width="600" height="60" rx="10" fill="#e6f4ea" stroke="#1e8e3e" stroke-width="1.5"/>
+<text x="380" y="439" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="17" font-weight="bold" fill="#202124" text-anchor="middle">Step 2.4 · Fine-tune Psi-0</text>
+<text x="380" y="460" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#5f6368" text-anchor="middle">training workstation · starts from the checkpoints of Step 2.3</text>
+<line x1="380" y1="478" x2="380" y2="496" stroke="#5f6368" stroke-width="2"/>
+<polygon points="374,495 386,495 380,504" fill="#5f6368"/>
+<rect x="166" y="508" width="84" height="26" rx="4" fill="#f1f3f4" stroke="#9aa0a6" stroke-width="1.2"/>
+<text x="208" y="521" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10" font-weight="bold" fill="#5f6368" text-anchor="middle" letter-spacing="1">OUTPUT</text>
+<rect x="150" y="526" width="460" height="42" rx="8" fill="#ffffff" stroke="#9aa0a6" stroke-width="1.2"/>
+<text x="380" y="553" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="15" text-anchor="middle"><tspan font-weight="bold" fill="#202124">Trained model</tspan><tspan fill="#5f6368"> — the fine-tuned Psi-0</tspan></text>
+<line x1="380" y1="572" x2="380" y2="604" stroke="#5f6368" stroke-width="2"/>
+<polygon points="374,603 386,603 380,612" fill="#5f6368"/>
+<text x="394" y="597.0" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#5f6368" text-anchor="start" font-style="italic">copy to the control PC</text>
+<rect x="80" y="616" width="600" height="60" rx="10" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1.5"/>
+<text x="380" y="641" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="17" font-weight="bold" fill="#202124" text-anchor="middle">Step 3 · Deploy</text>
+<text x="380" y="662" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#5f6368" text-anchor="middle">control PC · G1 console, Deploy Psi-0</text>
+<line x1="380" y1="680" x2="380" y2="698" stroke="#5f6368" stroke-width="2"/>
+<polygon points="374,697 386,697 380,706" fill="#5f6368"/>
+<rect x="170" y="710" width="420" height="46" rx="23" fill="#202124"/>
+<text x="380" y="738" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="15.5" font-weight="bold" fill="#ffffff" text-anchor="middle">The G1 performs the task on its own</text>
 </svg>
