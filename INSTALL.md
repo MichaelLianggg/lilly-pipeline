@@ -9,7 +9,7 @@ RealSense camera runs on the robot's PC2.
 |---|---|---|
 | **Control PC (RTX 5090)**: Ubuntu 22.04 or 24.04, x86_64, wired to the G1 | G1 console, SONIC controller, PICO teleoperation, recording, Ψ₀ policy server and client | [1](#1-control-pc-rtx-5090) |
 | **PC2**: the G1's own computer, `unitree@192.168.123.164` | Dex1 gripper service, RealSense camera server | [2](#2-pc2-on-the-robot) |
-| **GPU server** (80 GB GPUs) | Data conversion, Ψ₀ training | [3](#3-gpu-server) |
+| **Training workstation** | Data conversion, Ψ₀ training | [3](#3-training-workstation) |
 | **PICO 4 / 4 Pro** with 2 controllers and 2 motion trackers | Teleoperation | [4](#4-pico-headset) |
 
 Most steps need `sudo` and internet access. When the control PC and PC2 are done, the console's
@@ -230,11 +230,11 @@ If the camera is busy, another program on PC2 is using it; stop that program fir
 
 The camera model, mount and pitch must be the same when recording and when deploying.
 
-## 3. GPU server
+## 3. Training workstation
 
 ### 3.1 System packages, driver and CUDA
 
-Install an NVIDIA driver and CUDA for the server's GPUs, then:
+Install an NVIDIA driver and CUDA for the workstation's GPU, then:
 
 ```bash
 sudo apt install -y git git-lfs ffmpeg
@@ -252,7 +252,7 @@ cd lilly-pipeline
 ```
 
 Create `.venv-psi` with the commands of [1.7](#17-psi-0-environment-policy-server), from the repository
-root, including the flash-attn line for the server's GPU type and the check.
+root, including the flash-attn line for the workstation's GPU type and the check.
 
 ### 3.3 Settings file
 

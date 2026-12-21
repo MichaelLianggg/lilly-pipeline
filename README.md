@@ -4,11 +4,12 @@
 
 Teleoperate a Unitree G1 with a PICO VR headset to record demonstrations, fine-tune the Ψ₀ (Psi-0) model on them, then deploy the model back on the G1 to perform the task on its own.
 
-```
-1. Teleop & record              2. Train                        3. Deploy
-G1 console, Teleop mode    →    convert data + fine-tune Ψ₀  →  G1 console, Deploy mode
-(on the control PC)             (on a GPU server)               (Ψ₀ controls the G1 from the control PC)
-```
+## Workflow
+
+Install everything once first ([Step 0](#step-0-install-once)). Then each step produces the data the next
+step uses:
+
+![Workflow: record demonstrations on the control PC, copy the recordings to the training workstation, convert them, fine-tune Psi-0, copy the trained model back to the control PC, and deploy it on the G1](docs/workflow.svg)
 
 ## Hardware
 
@@ -17,7 +18,7 @@ G1 console, Teleop mode    →    convert data + fine-tune Ψ₀  →  G1 consol
 | Unitree G1 + Dex1 grippers | The robot. Its PC2 runs the Dex1 gripper service and the head camera (RealSense) server |
 | Control PC (RTX 5090): Linux GPU PC, wired to the G1 | Runs the G1 console, the SONIC whole-body controller, PICO teleoperation, recording and Ψ₀ inference |
 | PICO headset (with XRoboToolkit) | Teleoperation |
-| GPU server (80 GB GPUs) | Training |
+| Training workstation | Data conversion and Ψ₀ training |
 
 A Jetson Thor is no longer needed. The consoles for the earlier Thor setup are kept: see
 [`docs/thor_consoles.md`](docs/thor_consoles.md).
@@ -30,14 +31,14 @@ A Jetson Thor is no longer needed. The consoles for the earlier Thor setup are k
 | `GR00T-WholeBodyControl/` | SONIC controller, teleoperation, data recording |
 | `Psi0/` | Ψ₀ model, data conversion, training, Ψ₀ policy server |
 | `Psi0/third_party/GR00T-WholeBodyControl/` | Policy client used at deployment, `psi_rtc_sonic_client.py` |
-| `INSTALL.md` | Installation on the control PC, PC2, the GPU server and the PICO headset |
+| `INSTALL.md` | Installation on the control PC, PC2, the training workstation and the PICO headset |
 | `docs/thor_consoles.md` | The older consoles for a Jetson Thor setup |
 
 ## Step 0: Install (once)
 
 Follow [`INSTALL.md`](INSTALL.md). It sets up the control PC (CUDA, TensorRT, the SONIC controller and
 Python environments, the PICO PC Service, the Ψ₀ environment), the robot's PC2 (Dex1 gripper service and
-RealSense camera server), the GPU server (Ψ₀ environment) and the PICO headset. Then start the console on the
+RealSense camera server), the training workstation (Ψ₀ environment) and the PICO headset. Then start the console on the
 control PC and click **Check setup**:
 
 ```bash
@@ -55,7 +56,7 @@ Details: [`console/README.md`](console/README.md)
 
 ## Step 2: Train
 
-All commands run on the GPU server, in `Psi0/`, with the environment from Step 0:
+All commands run on the training workstation, in `Psi0/`, with the environment from Step 0:
 
 ```bash
 cd Psi0
@@ -63,11 +64,11 @@ source .venv-psi/bin/activate
 set -a && source .env && set +a       # HF_TOKEN, WANDB_API_KEY, ...
 ```
 
-### 2.1 Copy the recordings to the server
+### 2.1 Copy the recordings to the training workstation
 
 Each recording session is one folder in `~/sonic_recordings/` on the control PC (for example
-`2026-10-22-17-34-32/`, holding `data/`, `meta/` and `videos/`). Copy it to the server, for example
-from the server:
+`2026-10-22-17-34-32/`, holding `data/`, `meta/` and `videos/`). Copy it to the training workstation, for
+example from the training workstation:
 
 ```bash
 rsync -a <user>@<control-pc-ip>:~/sonic_recordings/<recording folder> recordings/
