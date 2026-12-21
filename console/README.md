@@ -74,7 +74,8 @@ Click **Teleop & record** at the top, then go down the steps:
 
 Recordings are saved in `~/sonic_recordings/<session>/` at **30 Hz**, the rate the Psi-0 conversion
 expects. The **Recordings** tab lists the sessions (a recording at another rate is shown in red).
-**Copy conversion command** copies the README Step 2.2 commands for the selected session.
+**Copy conversion command** copies the README step 17–18 commands for the selected session (without
+the cleaning of step 14).
 
 ## Deploy Psi-0
 
@@ -84,9 +85,10 @@ Copy the training run directory to this PC (`argv.txt`, `run_config.json`,
 
 1. **Robot network**, 2. **Dex1 grippers**, 3. **Camera**: as for teleop.
 4. **Psi-0 policy server**: **Start**. Loading takes about a minute; the row turns green when it listens.
-5. **Controller**: **Start**, then **Stand up** once it shows *Ready*. The robot leaves its default pose and
+5. **Controller**: **Start**. Enter the instruction (the task prompt used for recording) in the **Policy**
+   row, then click **Stand up** once the controller shows *Ready*. The robot leaves its default pose and
    the planner keeps it standing.
-6. **Policy**: enter the instruction (the task prompt used for recording), **▶ Start policy**.
+6. **Policy**: **▶ Start policy**.
    **Hold (F9)** pauses the policy while the planner keeps the robot standing; **Stop policy** ends it
    (the robot goes limp).
 

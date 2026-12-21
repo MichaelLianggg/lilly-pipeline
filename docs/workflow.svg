@@ -3,19 +3,19 @@
 <desc>Record demonstrations on the control PC, copy the recordings to the training workstation, convert them, fine-tune Psi-0, copy the trained model to the control PC, and deploy it on the G1. Each step shows the data it produces.</desc>
 <rect width="760" height="780" fill="#ffffff"/>
 <rect x="80" y="24" width="600" height="60" rx="10" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1.5"/>
-<text x="380" y="49" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="17" font-weight="bold" fill="#202124" text-anchor="middle">Step 1 · Record demonstrations</text>
-<text x="380" y="70" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#5f6368" text-anchor="middle">control PC · G1 console, Teleop &amp; record</text>
+<text x="380" y="49" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="17" font-weight="bold" fill="#202124" text-anchor="middle">Part I · Record demonstrations</text>
+<text x="380" y="70" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#5f6368" text-anchor="middle">control PC · G1 console, then clean &amp; merge the sessions</text>
 <line x1="380" y1="88" x2="380" y2="106" stroke="#5f6368" stroke-width="2"/>
 <polygon points="374,105 386,105 380,114" fill="#5f6368"/>
 <rect x="166" y="118" width="84" height="26" rx="4" fill="#f1f3f4" stroke="#9aa0a6" stroke-width="1.2"/>
 <text x="208" y="131" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10" font-weight="bold" fill="#5f6368" text-anchor="middle" letter-spacing="1">OUTPUT</text>
 <rect x="150" y="136" width="460" height="42" rx="8" fill="#ffffff" stroke="#9aa0a6" stroke-width="1.2"/>
-<text x="380" y="163" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="15" text-anchor="middle"><tspan font-weight="bold" fill="#202124">Raw recordings</tspan><tspan fill="#5f6368"> — camera video and robot motion</tspan></text>
+<text x="380" y="163" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="15" text-anchor="middle"><tspan font-weight="bold" fill="#202124">Recorded dataset</tspan><tspan fill="#5f6368"> — camera video and robot motion</tspan></text>
 <line x1="380" y1="182" x2="380" y2="214" stroke="#5f6368" stroke-width="2"/>
 <polygon points="374,213 386,213 380,222" fill="#5f6368"/>
-<text x="394" y="207.0" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#5f6368" text-anchor="start" font-style="italic">copy to the training workstation (Step 2.1)</text>
+<text x="394" y="207.0" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#5f6368" text-anchor="start" font-style="italic">copy to the training workstation</text>
 <rect x="80" y="226" width="600" height="60" rx="10" fill="#e6f4ea" stroke="#1e8e3e" stroke-width="1.5"/>
-<text x="380" y="251" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="17" font-weight="bold" fill="#202124" text-anchor="middle">Step 2.2 · Convert the data</text>
+<text x="380" y="251" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="17" font-weight="bold" fill="#202124" text-anchor="middle">Part II · Convert the data</text>
 <text x="380" y="272" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#5f6368" text-anchor="middle">training workstation</text>
 <line x1="380" y1="290" x2="380" y2="308" stroke="#5f6368" stroke-width="2"/>
 <polygon points="374,307 386,307 380,316" fill="#5f6368"/>
@@ -26,8 +26,8 @@
 <line x1="380" y1="384" x2="380" y2="402" stroke="#5f6368" stroke-width="2"/>
 <polygon points="374,401 386,401 380,410" fill="#5f6368"/>
 <rect x="80" y="414" width="600" height="60" rx="10" fill="#e6f4ea" stroke="#1e8e3e" stroke-width="1.5"/>
-<text x="380" y="439" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="17" font-weight="bold" fill="#202124" text-anchor="middle">Step 2.4 · Fine-tune Psi-0</text>
-<text x="380" y="460" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#5f6368" text-anchor="middle">training workstation · starts from the checkpoints of Step 2.3</text>
+<text x="380" y="439" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="17" font-weight="bold" fill="#202124" text-anchor="middle">Part III · Fine-tune Psi-0</text>
+<text x="380" y="460" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#5f6368" text-anchor="middle">training workstation</text>
 <line x1="380" y1="478" x2="380" y2="496" stroke="#5f6368" stroke-width="2"/>
 <polygon points="374,495 386,495 380,504" fill="#5f6368"/>
 <rect x="166" y="508" width="84" height="26" rx="4" fill="#f1f3f4" stroke="#9aa0a6" stroke-width="1.2"/>
@@ -38,7 +38,7 @@
 <polygon points="374,603 386,603 380,612" fill="#5f6368"/>
 <text x="394" y="597.0" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#5f6368" text-anchor="start" font-style="italic">copy to the control PC</text>
 <rect x="80" y="616" width="600" height="60" rx="10" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1.5"/>
-<text x="380" y="641" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="17" font-weight="bold" fill="#202124" text-anchor="middle">Step 3 · Deploy</text>
+<text x="380" y="641" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="17" font-weight="bold" fill="#202124" text-anchor="middle">Part IV · Deploy</text>
 <text x="380" y="662" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#5f6368" text-anchor="middle">control PC · G1 console, Deploy Psi-0</text>
 <line x1="380" y1="680" x2="380" y2="698" stroke="#5f6368" stroke-width="2"/>
 <polygon points="374,697 386,697 380,706" fill="#5f6368"/>
